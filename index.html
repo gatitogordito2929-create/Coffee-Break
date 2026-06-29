@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Coffee Break | Proyecto 3D</title>
+
+<style>
+
+/* ===== BASE ===== */
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #f3efe9, #e7d7c9);
+    color:#2b2b2b;
+    overflow-x:hidden;
+}
+
+/* ===== HERO HEADER ===== */
+header{
+    background: linear-gradient(135deg, #5d3b24, #7a4d2d);
+    color:white;
+    text-align:center;
+    padding:80px 20px;
+    position:relative;
+    overflow:hidden;
+}
+
+/* brillo animado */
+header::after{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    top:-50%;
+    left:-50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.15), transparent 60%);
+    animation: shine 6s infinite linear;
+}
+
+@keyframes shine{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+}
+
+header h1{
+    font-size:40px;
+    margin:0;
+}
+
+header p{
+    margin-top:10px;
+    opacity:0.9;
+}
+
+/* ===== SECCIONES GLASS ===== */
+section{
+    max-width:900px;
+    margin:50px auto;
+    padding:30px;
+    border-radius:18px;
+
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(10px);
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+
+    transform: translateY(40px);
+    opacity:0;
+    transition: all 0.8s ease;
+}
+
+/* cuando aparece */
+section.show{
+    transform: translateY(0);
+    opacity:1;
+}
+
+/* ===== TEXTOS ===== */
+h2{
+    color:#5d3b24;
+    margin-bottom:10px;
+}
+
+/* ===== IMÁGENES ===== */
+img{
+    border-radius:14px;
+    margin-top:15px;
+    max-width:100%;
+    transition:0.4s;
+}
+
+img:hover{
+    transform:scale(1.02);
+}
+
+.logo{
+    width:170px;
+    display:block;
+    margin:20px auto;
+}
+
+.cafeteria{
+    width:100%;
+}
+
+/* ===== LISTAS ===== */
+ul{
+    line-height:1.8;
+}
+
+/* ===== BOTÓN PRO ===== */
+button{
+    background: linear-gradient(135deg, #5d3b24, #7a4d2d);
+    color:white;
+    border:none;
+    padding:15px 40px;
+    font-size:18px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* ===== DOWNLOAD CENTER ===== */
+.download{
+    text-align:center;
+    margin-top:15px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    text-align:center;
+    padding:40px;
+    color:#555;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:768px){
+    header h1{
+        font-size:28px;
+    }
+
+    section{
+        margin:25px 15px;
+        padding:20px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Coffee Break ☕</h1>
+<p>Proyecto de Cafetería en 3D</p>
+</header>
+
+<section>
+<h2>Logo</h2>
+<img src="logo.png" alt="Coffee Break" class="logo">
+</section>
+
+<section>
+<h2>Descripción</h2>
+<p>
+Coffee Break es un proyecto de modelado 3D de una cafetería moderna con servicio Drive-Thru,
+desarrollado en DreamPlan. Incluye edificio principal, áreas exteriores, menú de autoservicio
+y señalización para simular una cafetería real.
+</p>
+</section>
+
+<section>
+<h2>Requisitos mínimos del sistema</h2>
+<ul>
+<li>Sistema operativo: Windows 10 o superior</li>
+<li>Procesador: Intel Pentium Gold o AMD Athlon Silver</li>
+<li>Memoria RAM: 4 GB</li>
+<li>Gráficos: Intel UHD Graphics</li>
+<li>Almacenamiento: 2 GB libres</li>
+<li>Resolución: 1366 × 768</li>
+</ul>
+</section>
+
+<section>
+<h2>Descargar Proyecto</h2>
+
+<p>Haz clic para descargar el proyecto de Coffee Break.</p>
+
+<div class="download">
+<a href="Coffee Break 2.ddp" download>
+<button>⬇ Descargar Coffee Break</button>
+</a>
+</div>
+
+<p style="text-align:center; margin-top:15px; color:#555;">
+<strong>Requiere DreamPlan 9.0 o superior</strong>
+</p>
+</section>
+
+<section>
+<h2>Vista previa de la cafetería</h2>
+<img src="Cafeteria .png.jpeg" alt="Cafetería" class="cafeteria">
+</section>
+
+<footer>
+<p>Proyecto Coffee Break © 2026</p>
+<p><strong>Modelo creado por:</strong> David Alfaro Bautista</p>
+</footer>
+
+<!-- ===== ANIMACIÓN SCROLL ===== -->
+<script>
+const sections = document.querySelectorAll("section");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+sections.forEach(sec => observer.observe(sec));
+</script>
+
+</body>
+</html>
